@@ -1,0 +1,67 @@
+[
+    {
+        "id": 1,
+        "initials": "JD",
+        "name": "John Doe",
+        "phoneNumber": "+1 (212) 555-0101",
+        "email": "john.doe@example.com",
+        "address": "350 5th Ave, New York, NY 10118",
+        "coordinates": {
+            "latitude": 40.748817,
+            "longitude": -73.985428
+        },
+        "isDeleted": false
+    },
+    {
+        "id": 2,
+        "initials": "MG",
+        "name": "María García",
+        "phoneNumber": "+1 (305) 555-0142",
+        "email": "maria.garcia@example.com",
+        "address": "1001 Ocean Dr, Miami Beach, FL 33139",
+        "coordinates": {
+            "latitude": 25.781507,
+            "longitude": -80.130463
+        },
+        "isDeleted": false
+    },
+    {
+        "id": 3,
+        "initials": "LC",
+        "name": "Liam Chen",
+        "phoneNumber": "+1 (415) 555-0178",
+        "email": "liam.chen@example.com",
+        "address": "1 Ferry Building, San Francisco, CA 94111",
+        "coordinates": {
+            "latitude": 37.795514,
+            "longitude": -122.393425
+        },
+        "isDeleted": false
+    },
+    {
+        "id": 4,
+        "initials": "AS",
+        "name": "Aisha Smith",
+        "phoneNumber": "+1 (312) 555-0123",
+        "email": "aisha.smith@example.com",
+        "address": "233 S Wacker Dr, Chicago, IL 60606",
+        "coordinates": {
+            "latitude": 41.878876,
+            "longitude": -87.635915
+        },
+        "isDeleted": false
+    },
+    {
+        "id": 5,
+        "initials": "CR",
+        "name": "Carlos Rodríguez",
+        "phoneNumber": "+1 (512) 555-0167",
+        "email": "carlos.rodriguez@example.com",
+        "address": "1100 Congress Ave, Austin, TX 78701",
+        "coordinates": {
+            "latitude": 30.274665,
+            "longitude": -97.74035
+        },
+        "isDeleted": true
+    }
+]

@@ -18,36 +18,43 @@ export class ContactController {
   constructor(private readonly contactService: ContactService) {}
 
   @Get()
-  findAll(): Contact[] {
-    return this.contactService.findAll();
+  @HttpCode(200)
+  async findAll(): Promise<Contact[]> {
+    return await this.contactService.findAll();
   }
 
   @Get('search')
-  searchBy(@Query() search: Partial<Omit<Contact, 'id'>>): Contact[] {
-    return this.contactService.searchBy(search);
+  @HttpCode(200)
+  async searchBy(
+    @Query() search: Partial<Omit<Contact, 'id'>>,
+  ): Promise<Contact[]> {
+    return await this.contactService.searchBy(search);
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number): Contact {
-    return this.contactService.findOne(id);
+  @HttpCode(200)
+  async findOne(@Param('id', ParseIntPipe) id: number): Promise<Contact> {
+    return await this.contactService.findOne(id);
   }
 
   @Post()
-  create(@Body() body: Omit<Contact, 'id'>): Contact {
-    return this.contactService.create(body);
+  @HttpCode(201)
+  async create(@Body() body: Omit<Contact, 'id'>): Promise<Contact> {
+    return await this.contactService.create(body);
   }
 
   @Patch(':id')
-  update(
+  @HttpCode(200)
+  async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() body: Partial<Omit<Contact, 'id'>>,
-  ): Contact {
-    return this.contactService.update(id, body);
+  ): Promise<Contact> {
+    return await this.contactService.update(id, body);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): void {
-    this.contactService.remove(id);
+  async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.contactService.remove(id);
   }
 }

@@ -1,61 +1,65 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Contact } from './interfaces/contact';
-import { contacts as dummyContacts } from './data/contacts';
 import { normalizeString as nomarmalizeString } from '../../common/utils';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Contacts } from './schemas/contact.schema';
 
 @Injectable()
 export class ContactService {
-  private contacts: Contact[] = [];
-  private nextId = 1;
+  private static nextId = 1;
 
-  constructor() {
-    this.contacts = dummyContacts.map((c) => ({
-      ...c,
-      coordinates: { ...c.coordinates },
-    }));
-    this.nextId = Math.max(0, ...this.contacts.map((c) => c.id)) + 1;
+  constructor(
+    @InjectModel(Contacts.name) private contactModel: Model<Contacts>,
+  ) {}
+
+  async findAll(): Promise<Contacts[]> {
+    return (await this.contactModel.find().exec()) as Contacts[];
   }
 
-  findAll(): Contact[] {
-    return this.contacts;
-  }
-
-  searchBy(filters: Partial<Omit<Contact, 'id'>>): Contact[] {
+  async searchBy(filters: Partial<Omit<Contacts, 'id'>>): Promise<Contacts[]> {
     if (Object.keys(filters).length === 0) {
-      return this.contacts;
+      return await this.findAll();
     }
 
     const name = nomarmalizeString(filters.name || '');
 
-    return this.contacts.filter((contact) => {
-      const contactName = nomarmalizeString(contact.name);
-      const matchesName = name ? contactName.includes(name) : true;
-      return matchesName;
-    });
+    return await this.contactModel
+      .find({ name: { $regex: name, $options: 'i' } })
+      .exec();
   }
 
-  findOne(id: number): Contact {
-    const contact = this.contacts.find((c) => c.id === id);
+  async findOne(id: number): Promise<Contacts> {
+    const contact = await this.contactModel.findOne({ id }).exec();
     if (!contact) {
       throw new NotFoundException(`Contact with id ${id} not found`);
     }
     return contact;
   }
 
-  create(data: Omit<Contact, 'id'>): Contact {
-    const contact: Contact = { id: this.nextId++, ...data };
-    this.contacts.push(contact);
-    return contact;
+  async create(data: Omit<Contacts, 'id'>): Promise<Contacts> {
+    const contact: Contacts = { id: ContactService.nextId++, ...data };
+    const createdContact = new this.contactModel(contact);
+    return await createdContact.save();
   }
 
-  update(id: number, data: Partial<Omit<Contact, 'id'>>): Contact {
-    const contact = this.findOne(id);
+  async update(
+    id: number,
+    data: Partial<Omit<Contacts, 'id'>>,
+  ): Promise<Contacts> {
+    const contact = await this.findOne(id);
+    if (!contact) {
+      throw new NotFoundException(`Contact with id ${id} not found`);
+    }
     Object.assign(contact, data);
+    await this.contactModel.updateOne({ id }, contact).exec();
     return contact;
   }
 
-  remove(id: number): void {
-    const contact = this.findOne(id);
-    this.contacts = this.contacts.filter((c) => c.id !== contact.id);
+  async remove(id: number): Promise<void> {
+    const contact = await this.findOne(id);
+    if (!contact) {
+      throw new NotFoundException(`Contact with id ${id} not found`);
+    }
+    await this.contactModel.deleteOne({ id: contact.id }).exec();
   }
 }
