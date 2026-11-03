@@ -1,13 +1,14 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { normalizeString as nomarmalizeString } from '../../common/utils';
+import {
+  normalizeString as nomarmalizeString,
+  generateId,
+} from '../../common/utils';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Contacts } from './schemas/contact.schema';
 
 @Injectable()
 export class ContactService {
-  private static nextId = 1;
-
   constructor(
     @InjectModel(Contacts.name) private contactModel: Model<Contacts>,
   ) {}
@@ -28,22 +29,25 @@ export class ContactService {
       .exec();
   }
 
-  async findOne(id: number): Promise<Contacts> {
-    const contact = await this.contactModel.findOne({ id }).exec();
+  async findOne(id: string): Promise<Contacts> {
+    const contact = await this.contactModel.findOne({ _id: id }).exec();
     if (!contact) {
       throw new NotFoundException(`Contact with id ${id} not found`);
     }
     return contact;
   }
 
-  async create(data: Omit<Contacts, 'id'>): Promise<Contacts> {
-    const contact: Contacts = { id: ContactService.nextId++, ...data };
+  async create(
+    data: Omit<Contacts, 'isDeleted' | 'createdAt' | '_id'>,
+  ): Promise<Contacts> {
+    const id = generateId();
+    const contact = { ...data, _id: id };
     const createdContact = new this.contactModel(contact);
     return await createdContact.save();
   }
 
   async update(
-    id: number,
+    id: string,
     data: Partial<Omit<Contacts, 'id'>>,
   ): Promise<Contacts> {
     const contact = await this.findOne(id);
@@ -51,15 +55,14 @@ export class ContactService {
       throw new NotFoundException(`Contact with id ${id} not found`);
     }
     Object.assign(contact, data);
-    await this.contactModel.updateOne({ id }, contact).exec();
+    await this.contactModel.updateOne({ _id: id }, contact).exec();
     return contact;
   }
 
-  async remove(id: number): Promise<void> {
-    const contact = await this.findOne(id);
+  async remove(id: string): Promise<void> {
+    const contact = await this.contactModel.deleteOne({ _id: id }).exec();
     if (!contact) {
       throw new NotFoundException(`Contact with id ${id} not found`);
     }
-    await this.contactModel.deleteOne({ id: contact.id }).exec();
   }
 }

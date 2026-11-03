@@ -1,13 +1,13 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { Document } from 'mongoose';
 import type { Coordinates } from '../interfaces/contact';
 
-export type ContactDocument = HydratedDocument<Contacts>;
+export type ContactDocument = Document & Contacts;
 
 @Schema({ timestamps: true })
 export class Contacts {
-  @Prop({ required: true, unique: true })
-  id!: number;
+  @Prop({ type: String, required: true, unique: true })
+  _id!: string;
 
   @Prop({ required: true, trim: true })
   initials!: string;
@@ -33,6 +33,9 @@ export class Contacts {
 
   @Prop({ default: false })
   isDeleted!: boolean;
+
+  @Prop({ default: new Date() })
+  createdAt!: Date;
 }
 
 export const ContactSchema = SchemaFactory.createForClass(Contacts);

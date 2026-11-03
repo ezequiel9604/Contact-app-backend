@@ -33,7 +33,7 @@ export class ContactController {
 
   @Get(':id')
   @HttpCode(200)
-  async findOne(@Param('id', ParseIntPipe) id: number): Promise<Contact> {
+  async findOne(@Param('id') id: string): Promise<Contact> {
     return await this.contactService.findOne(id);
   }
 
@@ -46,7 +46,7 @@ export class ContactController {
   @Patch(':id')
   @HttpCode(200)
   async update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id') id: string,
     @Body() body: Partial<Omit<Contact, 'id'>>,
   ): Promise<Contact> {
     return await this.contactService.update(id, body);
@@ -54,7 +54,7 @@ export class ContactController {
 
   @Delete(':id')
   @HttpCode(204)
-  async remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
+  async remove(@Param('id') id: string): Promise<void> {
     await this.contactService.remove(id);
   }
 }

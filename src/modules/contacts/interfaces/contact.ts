@@ -4,7 +4,6 @@ export interface Coordinates {
 }
 
 export interface Contact {
-  id: number;
   initials: string;
   name: string;
   phoneNumber: string;
