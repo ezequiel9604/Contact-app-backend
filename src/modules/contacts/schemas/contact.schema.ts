@@ -18,10 +18,10 @@ export class Contacts {
   @Prop({ required: true, trim: true })
   phoneNumber!: string;
 
-  @Prop({ required: true, trim: true, lowercase: true })
+  @Prop({ required: false, trim: true, lowercase: true })
   email!: string;
 
-  @Prop({ required: true, trim: true })
+  @Prop({ required: false, trim: true })
   address!: string;
 
   @Prop({
