@@ -5,13 +5,13 @@ import {
   Get,
   HttpCode,
   Param,
-  ParseIntPipe,
   Patch,
   Post,
   Query,
 } from '@nestjs/common';
 import { ContactService } from './contact.service';
 import type { Contact } from './interfaces/contact';
+import { QueryContactDto } from './dto/contact.dto';
 
 @Controller('contacts')
 export class ContactController {
@@ -19,8 +19,8 @@ export class ContactController {
 
   @Get()
   @HttpCode(200)
-  async findAll(): Promise<Contact[]> {
-    return await this.contactService.findAll();
+  async findAll(@Query() query: QueryContactDto): Promise<Contact[]> {
+    return await this.contactService.findAll(query);
   }
 
   @Get('search')

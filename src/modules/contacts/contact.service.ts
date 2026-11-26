@@ -6,6 +6,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Contacts } from './schemas/contact.schema';
+import { QueryContactDto } from './dto/contact.dto';
 
 @Injectable()
 export class ContactService {
@@ -13,8 +14,15 @@ export class ContactService {
     @InjectModel(Contacts.name) private contactModel: Model<Contacts>,
   ) {}
 
-  async findAll(): Promise<Contacts[]> {
-    return (await this.contactModel.find().exec()) as Contacts[];
+  async findAll(query: QueryContactDto = {}): Promise<Contacts[]> {
+    const sortOrder = query.sort === 'desc' ? -1 : 1;
+    const limit = query.limit ?? 0;
+
+    return this.contactModel
+      .find()
+      .sort({ name: sortOrder })
+      .limit(limit)
+      .exec();
   }
 
   async searchBy(filters: Partial<Omit<Contacts, 'id'>>): Promise<Contacts[]> {
