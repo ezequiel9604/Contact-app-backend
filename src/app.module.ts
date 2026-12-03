@@ -3,6 +3,7 @@ import { ContactsModule } from './modules/contacts/contacts.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { UsersModule } from './modules/users/users.module';
       new ConfigService().get<string>('DATABASE_URL') ?? '',
     ),
     UsersModule,
+    AuthModule,
     ContactsModule,
   ],
   controllers: [],

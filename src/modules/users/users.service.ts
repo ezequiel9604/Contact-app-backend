@@ -24,6 +24,9 @@ export class UsersService {
     const user = await this.userModel
       .findOne({ _id: id })
       .select('-password')
+      .select('-__v')
+      .select('-createdAt')
+      .select('-updatedAt')
       .exec();
     if (!user) {
       throw new NotFoundException(`User with id ${id} not found`);
