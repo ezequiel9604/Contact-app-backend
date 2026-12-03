@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ContactsModule } from './modules/contacts/contacts.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { MongooseModule } from '@nestjs/mongoose';
     MongooseModule.forRoot(
       new ConfigService().get<string>('DATABASE_URL') ?? '',
     ),
+    UsersModule,
     ContactsModule,
   ],
   controllers: [],
