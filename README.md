@@ -31,6 +31,26 @@
 $ npm install
 ```
 
+## Environment variables
+
+Before running the project, create a `.env` file in the project root (next to `package.json`) with the following variables:
+
+```env
+# MongoDB connection string
+DATABASE_URL=mongodb+srv://<user>:<password>@<cluster>/<database>
+
+# Port the API listens on (defaults to 3000)
+PORT=3000
+
+# Secret used to sign JWT tokens (required)
+JWT_SECRET=your-secret-key
+
+# JWT expiration time (defaults to 1d)
+JWT_EXPIRES_IN=1d
+```
+
+> The `.env` file is ignored by git, so never commit your real credentials.
+
 ## Compile and run the project
 
 ```bash
