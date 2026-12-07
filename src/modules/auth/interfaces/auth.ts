@@ -1,4 +1,5 @@
 import { Users } from '../../users/schemas/users.schema';
+import { Request } from 'express';
 
 export interface JwtPayload {
   sub: string;
@@ -12,4 +13,8 @@ export interface JwtPayload {
 export interface AuthResponse {
   accessToken: string;
   user: Users;
+}
+
+export interface AuthenticatedRequest extends Request {
+  user: JwtPayload;
 }

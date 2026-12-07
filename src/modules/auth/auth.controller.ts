@@ -8,8 +8,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthResponse } from './interfaces/auth';
+import type { AuthenticatedRequest } from './interfaces/auth';
 import { AuthGuard } from './auth.guard';
-import type { AuthenticatedRequest } from './auth.guard';
 import { LoginDto } from './dto/auth.dto';
 import { CreateUserDto } from '../users/dto/user.dto';
 import { Users } from '../users/schemas/users.schema';
